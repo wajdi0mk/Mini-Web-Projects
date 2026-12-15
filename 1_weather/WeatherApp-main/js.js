@@ -1,9 +1,17 @@
-const apiKey="a8c8f1b8f4489c5fc2471ef19cfd617c";
+const apiKey = (window.APP_CONFIG && window.APP_CONFIG.OPENWEATHER_API_KEY) || "";
+const MISSING_KEY_MESSAGE = "OpenWeather API key is missing. Copy config.example.js to config.js and set your key.";
 const apiUrl="https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
 const searchBox= document.querySelector(".search input");
 const searchBtn= document.querySelector(".search button");
 
 async function checkWeather(city){
+  if (!apiKey || apiKey === "your_openweather_api_key_here") {
+    document.querySelector(".city").innerHTML = MISSING_KEY_MESSAGE;
+    document.querySelector(".temp").innerHTML = "";
+    document.querySelector(".humidity").innerHTML = "";
+    document.querySelector(".wind").innerHTML = "";
+    return;
+  }
   try {
     const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
     const data = await response.json();
@@ -20,7 +28,7 @@ async function checkWeather(city){
     document.querySelector(".city").innerHTML = data.name;
     document.querySelector(".temp").innerHTML = Math.round(data.main.temp) +"°c";
     document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
-    document.querySelector(".wind").innerHTML = data.wind.speed + "km/h";
+    document.querySelector(".wind").innerHTML = data.wind.speed + " m/s";
     switch(data.weather[0].main) {
         case "Clear":
           document.querySelector(".img").src="sun.png";
