@@ -1,30 +1,17 @@
-# 🌦️ Mini Web Projects — Frontend Engineering & API Integrations
+# Mini Web Projects
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript_ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![License](https://img.shields.io/badge/Type-Educative_Open_Source-10B981?style=for-the-badge)
+Small frontend projects in plain HTML, CSS and JavaScript, without frameworks. The repository currently holds one project.
 
-## 📖 Overview
+## Projects
 
-A curated collection of practical, lightweight web applications built with vanilla **HTML5**, **CSS3**, and **JavaScript (ES6+)** to explore DOM manipulation, asynchronous `fetch()` API consumption, and responsive UI styling.
-
----
-
-## 📂 Included Projects
-
-| Folder | Project Name | Description |
+| Folder | Project | What it does |
 | :--- | :--- | :--- |
-| **`1_weather/`** | **Live Weather Forecast App** | Search any city worldwide to fetch real-time temperature, humidity, wind speed, and dynamic weather condition icons. |
+| `1_weather/WeatherApp-main/` | Weather app | Search a city and see its current temperature (in Celsius), humidity and wind speed, with an icon for the weather condition. Data comes from the OpenWeather current-weather API through `fetch()`. Shows a message when the city is not found or the request fails. Search runs from the button or the Enter key. |
 
----
+## Run
 
-## 🚀 Usage
+Open `1_weather/WeatherApp-main/index.html` in a browser. The app needs internet access to reach the OpenWeather API.
 
-Clone the repository and open any project's `index.html` directly in your browser or via VS Code Live Server.
+## Author
 
----
-
-## 👨‍💻 Author
-
-**Wajdi** — [@wajdi0mk](https://github.com/wajdi0mk)
+Wajdi, [@wajdi0mk](https://github.com/wajdi0mk)
